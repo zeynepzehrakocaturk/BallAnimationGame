@@ -7,7 +7,7 @@ Her top kendi konumunu, rengini ve hareket hızını bilir.
 
 import pygame
 import random
-from config import MIN_HIZ, MAX_HIZ, TOP_GUVENLIK_MESAFESI
+from .config import MIN_HIZ, MAX_HIZ
 
 
 class Top:

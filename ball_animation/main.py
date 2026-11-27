@@ -14,9 +14,13 @@ Oyun Nasıl Çalışır:
 
 import pygame
 import random
-from config import *
-from top import Top
-from buton import Buton, IkonButon, RenkButon
+from .config import (
+    ACIK_GRİ, BEYAZ, CONTROL_PANEL_HEIGHT, DRAWING_AREA_HEIGHT,
+    GRİ, KIRMIZI, MAVI, SARI, SCREEN_HEIGHT, SCREEN_WIDTH,
+    SIYAH, SPEED_INCREMENT, TOP_GUVENLIK_MESAFESI,
+)
+from .ball import Top
+from .button import Buton, IkonButon, RenkButon
 
 
 def oyunu_baslat():
@@ -359,8 +363,8 @@ def main():
                 calisiyor = False  # Oyunu sonlandır
             
             # Fare ile bir butona tıklandı mı?
-            elif event.type == pygame.MOUSEBUTTONDOWN:
-                fare_pozisyonu = pygame.mouse.get_pos()  # Farenin nerede olduğunu al
+            elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+                fare_pozisyonu = event.pos  # Farenin nerede olduğunu al
                 
                 # Boyut seçen butonlara baktık mı?
                 for buton in boyut_butonlari:
@@ -391,6 +395,20 @@ def main():
                             animasyon_calisiyor, boyut_butonlari, renk_butonlari)
                 
                 # Kontrol butonlarını işle (BAŞLA, DUR, SIFIRLA, HIZLAN)
+                # Reset pending selections as well as the visible button state.
+                if any(
+                    button.metin == "RESET" and button.tiklandi_mi(fare_pozisyonu)
+                    for button in metin_butonlari
+                ):
+                    secilen_boyut = None
+                    secilen_renk = None
+
+                # Reset must clear pending selections as well as visible buttons.
+                if any(b.metin == "RESET" and b.tiklandi_mi(fare_pozisyonu)
+                       for b in metin_butonlari):
+                    secilen_boyut = None
+                    secilen_renk = None
+
                 toplar, animasyon_calisiyor, hiz_carpani = kontrol_butonlarini_isle(
                     fare_pozisyonu, metin_butonlari, hiz_artir_butonu, toplar, animasyon_calisiyor, 
                     hiz_carpani, boyut_butonlari, renk_butonlari)
